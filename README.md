@@ -11,7 +11,7 @@
 - پشتیبانی از چند سرور ایران روی یک سرور خارج با پروفایل‌های مستقل.
 - اجرای خودکار سرویس پس از ریبوت و تلاش مجدد برای اتصال پس از قطعی.
 - حفظ فایل‌های کانفیگ و سرویس‌های موجود؛ بدون تغییر خودکار تنظیمات SSH یا حساب‌های کاربری.
-- گزینه مستقل نصب پنل مدیریت کاربران Rocket SSH روی سرور خارج با دانلود از مخزن `arazhost/rocket-ssh` و تأیید کاربر.
+- گزینه مستقل نصب پنل مدیریت کاربران Rocket SSH روی سرور خارج با دانلود از مخزن `arazhost/rocket` و تأیید کاربر.
 - بررسی اشغال بودن پورت‌های ایران در نصب کانفیگ جدید و امکان باز کردن پورت‌ها در UFW فعال با تأیید کاربر.
 
 ## معماری
@@ -146,13 +146,13 @@ sudo ss -lntp | grep -E ':(2023|3080)\b'
 روی سرور خارج جدید اسکریپت نصب را اجرا کنید و گزینه `4` را انتخاب کنید. اگر پنل از قبل نصب است، از این مرحله عبور کنید. پس از تأیید با `y`، نصب‌کننده Rocket SSH از آدرس زیر با IPv4 دانلود و با Bash اجرا می‌شود:
 
 ```text
-https://raw.githubusercontent.com/arazhost/rocket-ssh/refs/heads/main/install.sh
+https://raw.githubusercontent.com/arazhost/rocket/main/install.sh
 ```
 
 دستور مستقل معرفی‌شده برای نصب پنل:
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/arazhost/rocket-ssh/refs/heads/main/install.sh --ipv4)
+bash <(curl -Ls https://raw.githubusercontent.com/arazhost/rocket/main/install.sh --ipv4)
 ```
 
 گزینه `4` به‌جای اجرای مستقیم خروجی curl، فایل را موقتاً دانلود می‌کند، موفقیت دانلود و صحت نحوی Bash را بررسی می‌کند و فقط سپس آن را اجرا می‌کند. این بررسی جایگزین بازبینی امنیتی محتوای نصب‌کننده نیست. این گزینه به نصب Backhaul وابسته نیست و اسکریپت Backhaul مستقیماً کاربران SSH یا تنظیمات پنل را مدیریت نمی‌کند.
@@ -320,6 +320,6 @@ sudo systemctl disable --now backhaul.service
 ## منابع
 
 - مخزن نصب: [arazhost/backhaul-installer](https://github.com/arazhost/backhaul-installer)
-- پنل مدیریت کاربران: [arazhost/rocket-ssh](https://github.com/arazhost/rocket-ssh)
+- پنل مدیریت کاربران: [arazhost/rocket](https://github.com/arazhost/rocket)
 - پروژه اصلی: [Musixal/Backhaul](https://github.com/Musixal/Backhaul)
 - نسخه مورد استفاده: [Backhaul v0.7.2](https://github.com/Musixal/Backhaul/releases/tag/v0.7.2)
