@@ -157,7 +157,7 @@ EOF
 
 rocket_ssh_setup() {
   local confirm tmp rc=0
-  local url='https://raw.githubusercontent.com/arazhost/rocket-ssh/refs/heads/main/install.sh'
+  local url='https://raw.githubusercontent.com/arazhost/rocket/main/install.sh'
   echo 'Rocket SSH panel installer (FOREIGN VPS ONLY).'
   echo 'This external installer runs as root and may change SSH or firewall settings.'
   echo 'Keep provider console access and a backup before proceeding.'
